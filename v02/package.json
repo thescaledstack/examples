@@ -1,0 +1,16 @@
+{
+  "name": "v02-postgres-vs-mongo",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "s04": "node s04-pool.mjs",
+    "s05": "node s05-mongo-embed.mjs",
+    "s06": "node s06-gist.mjs",
+    "l2": "node l2-bench.mjs"
+  },
+  "dependencies": {
+    "mongodb": "^7.0.0",
+    "pg": "^8.23.1"
+  }
+}

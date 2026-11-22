@@ -9,6 +9,7 @@ All numbers shown in the videos were measured on an Apple M4 (Node 24.18); your 
 | [`v01`](v01) | [NestJS vs Express: When Does Clean Architecture Actually Matter?](https://youtu.be/g0Nei68fLd8) | The same "place order" feature in Express and NestJS, tests, benchmark |
 | [`s01-json-parse-blocking`](s01-json-parse-blocking) | One JSON.parse() Freezes Your Whole Node.js Server | Blocking parse vs worker thread, event loop delay |
 | [`s03-cluster-module`](s03-cluster-module) | Scale Node.js Across All CPU Cores (cluster module) | `cluster` demo with a CPU-bound route |
+| [`v02`](v02) | PostgreSQL vs MongoDB for High-Concurrency Apps (+ Shorts on pooling, embedding, GiST) | Benchmarks, deadlock demo, PgBouncer, GiST |
 
 ## Run
 Node 24+. In each project folder: `npm i`, then see its README.
