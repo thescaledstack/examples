@@ -12,7 +12,7 @@ docker exec scaled-mongo mongosh --quiet --eval 'rs.initiate({_id:"rs0",members:
 | Script | Video | Command |
 |---|---|---|
 | `l2-bench.mjs` | PostgreSQL vs MongoDB for high-concurrency apps | `PG_URL=postgres://postgres@127.0.0.1:5434/v02 node l2-bench.mjs` (`STAGE=transfers` for only the transactions) |
-| `s04-pool.mjs` | Postgres connection pooling | needs PgBouncer: `pgbouncer -d pgbouncer/pgbouncer.ini` (edit paths and ports first), then `CONC=150 node s04-pool.mjs` |
+| `s04-pool.mjs` | Postgres connection pooling | needs PgBouncer: `cd pgbouncer && pgbouncer -d pgbouncer.ini` (check the port in `pgbouncer.ini`; Postgres port 5433 by default), then `cd .. && CONC=150 node s04-pool.mjs`, then `CONC=150 node s04-pool.mjs` |
 | `s05-mongo-embed.mjs` | MongoDB embedding vs referencing | `node s05-mongo-embed.mjs` |
 | `s06-gist.mjs` | Postgres GiST index | `node s06-gist.mjs` (needs the `btree_gist` extension) |
 
