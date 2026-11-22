@@ -1,0 +1,18 @@
+# The Scaled Stack: code examples
+
+Code for the [The Scaled Stack](https://www.youtube.com/@thescaledstack) YouTube channel (full-stack JavaScript: Node.js, NestJS, PostgreSQL, WebRTC, DevOps).
+
+All numbers shown in the videos were measured on an Apple M4 (Node 24.18); your results will differ. Each folder has its own README or BENCHMARK file with the commands and raw results.
+
+| Folder | Video | What it is |
+|---|---|---|
+| [`v01`](v01) | [NestJS vs Express: When Does Clean Architecture Actually Matter?](https://youtu.be/g0Nei68fLd8) | The same "place order" feature in Express and NestJS, tests, benchmark |
+| [`s01-json-parse-blocking`](s01-json-parse-blocking) | One JSON.parse() Freezes Your Whole Node.js Server | Blocking parse vs worker thread, event loop delay |
+| [`s03-cluster-module`](s03-cluster-module) | Scale Node.js Across All CPU Cores (cluster module) | `cluster` demo with a CPU-bound route |
+
+## Run
+Node 24+. In each project folder: `npm i`, then see its README.
+
+## Notes
+- No secrets in this repo. Database passwords in `docker-compose.yml` files are throwaway local values.
+- Found a mistake? Open an issue.

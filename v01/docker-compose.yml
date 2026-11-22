@@ -1,0 +1,7 @@
+# Optional: real Postgres for manual POST /orders testing. Tests and /health need no DB.
+services:
+  db:
+    image: postgres:17
+    environment: { POSTGRES_PASSWORD: pw, POSTGRES_DB: orders }
+    ports: ["5432:5432"]
+    volumes: ["./schema.sql:/docker-entrypoint-initdb.d/schema.sql"]
