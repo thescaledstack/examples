@@ -1,0 +1,70 @@
+# Next.js + NestJS + Postgres + mediasoup. Apps listen on 127.0.0.1 only: Nginx on the host is the only public HTTP entry.
+name: scaled-stack
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: app
+    volumes:
+      - db-data:/var/lib/postgresql
+      - ./db/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d app"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgres://postgres:${POSTGRES_PASSWORD}@db:5432/app
+    depends_on:
+      db: { condition: service_healthy }
+    ports: ["127.0.0.1:3001:3001"]
+
+  web:
+    build: ./web
+    restart: unless-stopped
+    environment:
+      API_URL: http://api:3001
+      NEXT_PUBLIC_CALL_URL: ${CALL_URL:-https://call.localhost:8443}
+    depends_on:
+      api: { condition: service_healthy }
+    ports: ["127.0.0.1:3000:3000"]
+
+  sfu:
+    build: ./sfu
+    restart: unless-stopped
+    environment:
+      PORT: "3002"
+      LISTEN_IP: 0.0.0.0
+      ANNOUNCED_ADDRESS: ${PUBLIC_IP:-127.0.0.1}   # the server's PUBLIC IP on a VPS
+      RTC_MIN_PORT: "40000"
+      RTC_MAX_PORT: "40019"
+    ports:
+      - "127.0.0.1:3002:3002"                       # signaling + static client, behind Nginx
+      - "40000-40019:40000-40019/udp"               # media: open exactly this range in the firewall
+      - "40000-40019:40000-40019/tcp"
+
+  # Local rehearsal of the Nginx config (on a VPS you install Nginx on the host instead).
+  nginx:
+    image: nginx:alpine
+    profiles: ["local-proxy"]
+    environment:
+      UPSTREAM_HOST: host.docker.internal
+      APP_DOMAIN: app.localhost
+      CALL_DOMAIN: call.localhost
+      CERT_DIR: /certs
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    volumes:
+      - ./nginx/app.conf.template:/etc/nginx/templates/app.conf.template:ro
+      - ./nginx/certs:/certs:ro
+    ports: ["8080:80", "8443:443"]
+    depends_on: [web, sfu]
+
+volumes:
+  db-data:

@@ -1,0 +1,8 @@
+# The Dockerfile most tutorials start with: everything in one stage, full Debian image, dev + prod dependencies.
+FROM node:24
+WORKDIR /app
+COPY . .
+RUN npm install
+RUN npm run build
+EXPOSE 3000
+CMD ["npm", "start"]

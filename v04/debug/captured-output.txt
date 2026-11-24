@@ -1,0 +1,42 @@
+### Crash 1: configuration missing (DATABASE_URL not set)
+$ systemctl status app --no-pager -n 3
+● app.service - Demo Node service
+     Loaded: loaded (/etc/systemd/system/app.service; enabled; preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Tue 2026-11-24 13:56:40 UTC; 507ms ago
+    Process: 120 ExecStart=/usr/local/bin/node /opt/app/app.mjs (code=exited, status=1/FAILURE)
+   Main PID: 120 (code=exited, status=1/FAILURE)
+        CPU: 58ms
+
+$ journalctl -u app -n 10 --no-pager
+Nov 24 13:56:40 418fda8a6df3 node[120]:   throw new Error('DATABASE_URL is not set'); // crash 1: missing configuration
+Nov 24 13:56:40 418fda8a6df3 node[120]:         ^
+Nov 24 13:56:40 418fda8a6df3 node[120]: Error: DATABASE_URL is not set
+Nov 24 13:56:40 418fda8a6df3 node[120]:     at file:///opt/app/app.mjs:6:9
+Nov 24 13:56:40 418fda8a6df3 node[120]:     at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+Nov 24 13:56:40 418fda8a6df3 node[120]:     at async node:internal/modules/esm/loader:647:26
+Nov 24 13:56:40 418fda8a6df3 node[120]:     at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+Nov 24 13:56:40 418fda8a6df3 node[120]: Node.js v24.22.3
+Nov 24 13:56:40 418fda8a6df3 systemd[1]: app.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 13:56:40 418fda8a6df3 systemd[1]: app.service: Failed with result 'exit-code'.
+
+### Fix the config, but another process already owns port 3000
+$ systemctl status app --no-pager -n 3
+● app.service - Demo Node service
+     Loaded: loaded (/etc/systemd/system/app.service; enabled; preset: enabled)
+     Active: activating (auto-restart) (Result: exit-code) since Tue 2026-11-24 13:56:43 UTC; 789ms ago
+    Process: 194 ExecStart=/usr/local/bin/node /opt/app/app.mjs (code=exited, status=1/FAILURE)
+   Main PID: 194 (code=exited, status=1/FAILURE)
+        CPU: 79ms
+
+$ journalctl -u app -n 8 --no-pager
+Nov 24 13:56:41 418fda8a6df3 node[185]: listen failed: EADDRINUSE on port 3000
+Nov 24 13:56:41 418fda8a6df3 systemd[1]: app.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 13:56:41 418fda8a6df3 systemd[1]: app.service: Failed with result 'exit-code'.
+Nov 24 13:56:43 418fda8a6df3 systemd[1]: app.service: Scheduled restart job, restart counter is at 1.
+Nov 24 13:56:43 418fda8a6df3 systemd[1]: Started app.service - Demo Node service.
+Nov 24 13:56:43 418fda8a6df3 node[194]: listen failed: EADDRINUSE on port 3000
+Nov 24 13:56:43 418fda8a6df3 systemd[1]: app.service: Main process exited, code=exited, status=1/FAILURE
+Nov 24 13:56:43 418fda8a6df3 systemd[1]: app.service: Failed with result 'exit-code'.
+
+$ ss -ltnp | grep :3000
+LISTEN 0      511                *:3000            *:*    users:(("MainThread",pid=170,fd=21))

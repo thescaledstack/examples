@@ -1,0 +1,13 @@
+[Unit]
+Description=Demo Node service
+After=network.target
+
+[Service]
+ExecStart=/usr/local/bin/node /opt/app/app.mjs
+Restart=on-failure
+RestartSec=2
+Environment=PORT=3000
+# Environment=DATABASE_URL=postgres://localhost/app   (intentionally missing at first)
+
+[Install]
+WantedBy=multi-user.target

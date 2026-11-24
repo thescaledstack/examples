@@ -1,0 +1,9 @@
+node_modules/
+.env
+nginx/certs/
+web/.next/
+web/node_modules/
+api/node_modules/
+api/dist/
+sfu/node_modules/
+sfu/client/dist/
