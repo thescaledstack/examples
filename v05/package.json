@@ -1,0 +1,18 @@
+{
+  "name": "v05-redis-cache-demos",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Redis caching, cache stampede, rate limiting and KEYS vs SCAN: measured demos for The Scaled Stack week 5",
+  "scripts": {
+    "up": "docker compose up -d --wait && node seed.mjs",
+    "down": "docker compose down -v",
+    "bench:cache": "node bench-cache.mjs",
+    "bench:stampede": "node bench-stampede.mjs",
+    "bench:ratelimit": "node bench-ratelimit.mjs",
+    "bench:keys": "node bench-keys.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "pg": "^8.13.0", "redis": "^5.0.0" },
+  "devDependencies": { "autocannon": "^8.0.0" }
+}
