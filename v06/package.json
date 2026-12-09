@@ -1,0 +1,18 @@
+{
+  "name": "v06-auth-demos",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "Password hashing, event loop blocking, JWT vs session lookup, refresh-token rotation: measured demos for The Scaled Stack week 6",
+  "scripts": {
+    "up": "docker compose up -d --wait",
+    "down": "docker compose down -v",
+    "bench:hash": "node bench-hash.mjs",
+    "bench:block": "node bench-block.mjs",
+    "bench:jwt": "node bench-jwt.mjs",
+    "test": "node --test refresh.test.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "bcrypt": "^6.0.0", "bcryptjs": "^3.0.0", "jsonwebtoken": "^9.0.2", "redis": "^5.0.0" },
+  "devDependencies": { "autocannon": "^8.0.0" }
+}

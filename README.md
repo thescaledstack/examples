@@ -13,6 +13,7 @@ All numbers shown in the videos were measured on an Apple M4 (Node 24.18); your 
 | [`v03`](v03) | Build a Multi-Party Video App with mediasoup, Node.js and React (+ Shorts on mesh vs SFU, mediasoup basics, UDP ports) | SFU server, React client, mesh comparison, end-to-end test, benchmarks |
 | [`v04`](v04) | Deploy Next.js + NestJS + mediasoup + Postgres with Docker Compose and Nginx (+ Shorts on crash debugging, Next.js image size, Nginx WebSockets) | Compose stack, 4 Next.js Dockerfiles, Nginx config, tests, systemd crash demo |
 | [`v05`](v05) | Redis caching in Node.js: from 19 to 22,000 requests per second (+ Shorts on cache stampede, rate limiting, KEYS vs SCAN) | Cache-aside, single-flight, fixed vs sliding-window rate limit, KEYS vs SCAN benchmarks |
+| [`v06`](v06) | Node.js authentication under load: bcrypt, JWT and refresh tokens (+ Shorts on bcrypt cost factor, bcryptjs blocking the event loop, JWT vs Redis session) | Hash cost timing, login-vs-ping event loop benchmark, JWT vs Redis lookup, refresh-token rotation with tests |
 
 ## Run
 Node 24+. In each project folder: `npm i`, then see its README.
