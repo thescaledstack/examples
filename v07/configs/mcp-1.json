@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "pg": {
+      "command": "node",
+      "args": [
+        "node_modules/@modelcontextprotocol/server-postgres/dist/index.js",
+        "postgresql://readonly:readonly_local_only@127.0.0.1:56436/shop"
+      ]
+    }
+  }
+}

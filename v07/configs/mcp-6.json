@@ -1,0 +1,44 @@
+{
+  "mcpServers": {
+    "pg": {
+      "command": "node",
+      "args": [
+        "node_modules/@modelcontextprotocol/server-postgres/dist/index.js",
+        "postgresql://readonly:readonly_local_only@127.0.0.1:56436/shop"
+      ]
+    },
+    "fs": {
+      "command": "node",
+      "args": [
+        "node_modules/@modelcontextprotocol/server-filesystem/dist/index.js",
+        "work/empty"
+      ]
+    },
+    "memory": {
+      "command": "node",
+      "args": [
+        "node_modules/@modelcontextprotocol/server-memory/dist/index.js"
+      ]
+    },
+    "everything": {
+      "command": "node",
+      "args": [
+        "node_modules/@modelcontextprotocol/server-everything/dist/index.js",
+        "stdio"
+      ]
+    },
+    "thinking": {
+      "command": "node",
+      "args": [
+        "node_modules/@modelcontextprotocol/server-sequential-thinking/dist/index.js"
+      ]
+    },
+    "playwright": {
+      "command": "node",
+      "args": [
+        "node_modules/@playwright/mcp/cli.js",
+        "--headless"
+      ]
+    }
+  }
+}

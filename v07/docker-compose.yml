@@ -1,0 +1,7 @@
+services:
+  db:
+    image: postgres:18
+    environment: { POSTGRES_USER: admin, POSTGRES_PASSWORD: admin_local_only, POSTGRES_DB: shop }
+    ports: ["56436:5432"]
+    volumes: ["./sql:/docker-entrypoint-initdb.d:ro"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U admin -d shop"], interval: 2s, timeout: 3s, retries: 30 }

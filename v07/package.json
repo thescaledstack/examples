@@ -1,0 +1,25 @@
+{
+  "name": "v07-mcp-context-cost",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "What MCP connectors and Skills cost an AI agent in context, a read-only Postgres task, and a prompt-injection canary: measured demos for The Scaled Stack AI series",
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server-everything": "2.4.1",
+    "@modelcontextprotocol/server-filesystem": "2.4.2",
+    "@modelcontextprotocol/server-memory": "2.2.3",
+    "@modelcontextprotocol/server-postgres": "0.6.2",
+    "@modelcontextprotocol/server-sequential-thinking": "2.2.1",
+    "@playwright/mcp": "0.0.86"
+  },
+  "scripts": {
+    "up": "docker compose up -d --wait",
+    "down": "docker compose down -v",
+    "bench:tools": "node bench-tools.mjs",
+    "bench:context": "node bench-context.mjs",
+    "bench:agent": "node bench-agent.mjs"
+  }
+}
