@@ -15,6 +15,7 @@ All numbers shown in the videos were measured on an Apple M4 (Node 24.18); your 
 | [`v05`](v05) | Redis caching in Node.js: from 19 to 22,000 requests per second (+ Shorts on cache stampede, rate limiting, KEYS vs SCAN) | Cache-aside, single-flight, fixed vs sliding-window rate limit, KEYS vs SCAN benchmarks |
 | [`v06`](v06) | Node.js authentication under load: bcrypt, JWT and refresh tokens (+ Shorts on bcrypt cost factor, bcryptjs blocking the event loop, JWT vs Redis session) | Hash cost timing, login-vs-ping event loop benchmark, JWT vs Redis lookup, refresh-token rotation with tests |
 | [`v07`](v07) | What MCP connectors and Skills cost an AI agent (AI series) | Tool-definition sizes of 6 MCP servers, token cost with 0/1/3/6 servers, idle Skill cost, read-only Postgres task, prompt-injection canary |
+| [`v08`](v08) | How big should your Postgres connection pool be? (Node.js + pg) | Connection cost, pool size sweep 1 to 128, Little's Law check, holding a connection across a slow call |
 
 ## Run
 Node 24+. In each project folder: `npm i`, then see its README.

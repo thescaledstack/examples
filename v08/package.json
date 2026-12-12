@@ -1,0 +1,17 @@
+{
+  "name": "v08-postgres-pool-size",
+  "private": true,
+  "type": "module",
+  "version": "1.0.0",
+  "description": "How big should a Postgres connection pool be? Connect cost, pool size sweep, Little's Law check, holding a connection across a slow call: measured demos for The Scaled Stack",
+  "scripts": {
+    "up": "docker compose up -d --wait",
+    "down": "docker compose down -v",
+    "bench:connect": "node bench-connect.mjs",
+    "bench:size": "node bench-size.mjs",
+    "bench:littles": "node bench-littles.mjs",
+    "bench:hold": "node bench-hold.mjs"
+  },
+  "engines": { "node": ">=22" },
+  "dependencies": { "pg": "8.13.1" }
+}
