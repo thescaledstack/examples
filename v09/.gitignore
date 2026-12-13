@@ -1,0 +1,5 @@
+data/
+adapters/
+models/
+.venv/
+__pycache__/
