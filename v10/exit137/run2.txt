@@ -1,0 +1,32 @@
+### docker Docker version 29.8.1, build 4a63305 | image node:24-slim
+### (1) limits
+--- memory=256m
+node v24.22.3
+heap_size_limit 271581184 = 259.0 MB
+os.totalmem 8319504384 = 7934.1 MB
+constrainedMemory 268435456 = 256.0 MB
+--- memory=1g
+node v24.22.3
+heap_size_limit 587202560 = 560.0 MB
+os.totalmem 8319504384 = 7934.1 MB
+constrainedMemory 1073741824 = 1024.0 MB
+--- memory=none
+node v24.22.3
+heap_size_limit 2348810240 = 2240.0 MB
+os.totalmem 8319504384 = 7934.1 MB
+constrainedMemory 18446744073709552000 = 17592186044416.0 MB
+### (2) off-heap Buffer, memory=256m
+last stdout: offheap MB 240
+inspect: OOMKilled=true ExitCode=137
+### (3) JS heap, memory=256m
+last stdout: heapUsed MB 223
+inspect: OOMKilled=true ExitCode=137
+### (4a) fix on heap: --max-old-space-size=150, memory=256m
+last stdout: heapUsed MB 146
+[1:0xffff88c30000]      355 ms: Scavenge (interleaved) 146.7 (149.2) -> 146.5 (149.7) MB, pooled: 0 MB, 0.97 / 0.00 ms  (average mu = 0.177, current mu = 0.130) allocation failure; 
+[1:0xffff88c30000]      408 ms: Mark-Compact (reduce) 147.8 (150.4) -> 147.3 (150.2) MB, pooled: 0 MB, 47.34 / 0.00 ms  (+ 0.2 ms in 9 steps since start of marking, biggest step 0.2 ms, walltime since
+FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+inspect: OOMKilled=false ExitCode=133
+### (4b) fix on off-heap: --max-old-space-size=150 (does it matter?)
+last stdout: offheap MB 240
+inspect: OOMKilled=true ExitCode=137
