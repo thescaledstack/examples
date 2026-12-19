@@ -18,6 +18,7 @@ All numbers shown in the videos were measured on an Apple M4 (Node 24.18); your 
 | [`v08`](v08) | How big should your Postgres connection pool be? (Node.js + pg) | Connection cost, pool size sweep 1 to 128, Little's Law check, holding a connection across a slow call |
 | [`v09`](v09) | Fine-tuning vs a good prompt, on a MacBook | A tiny model from scratch, prompt baselines, QLoRA fine-tune of Qwen2.5-0.5B, seed and data-size experiments |
 | [`v10`](v10) | Works locally, breaks in production | Docker localhost ECONNREFUSED, IST vs UTC dates, container exit 137 (three small measured demos) |
+| [`v12`](v12) | Works locally, breaks in production, part 2 | Case-sensitive imports, docker stop and exit 137, EMFILE, a regex that freezes the server, fetch without a timeout |
 
 ## Run
 Node 24+. In each project folder: `npm i`, then see its README.

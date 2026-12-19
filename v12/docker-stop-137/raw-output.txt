@@ -1,0 +1,42 @@
+=== run 1 ===
+v1-plain | docker stop printed: v1-plain | elapsed_s=3.095 | ExitCode=137 | exited oom=false
+  container logs:
+    listening
+v2-sigterm | docker stop printed: v2-sigterm | elapsed_s=0.075 | ExitCode=0 | exited oom=false
+  container logs:
+    listening
+    got SIGTERM
+v3-init-plain | docker stop printed: v3-init-plain | elapsed_s=0.082 | ExitCode=143 | exited oom=false
+  container logs:
+    listening
+v4-plain-t10 | docker stop printed: v4-plain-t10 | elapsed_s=10.094 | ExitCode=137 | exited oom=false
+  container logs:
+    listening
+=== run 2 ===
+v1-plain | docker stop printed: v1-plain | elapsed_s=3.106 | ExitCode=137 | exited oom=false
+  container logs:
+    listening
+v2-sigterm | docker stop printed: v2-sigterm | elapsed_s=0.099 | ExitCode=0 | exited oom=false
+  container logs:
+    listening
+    got SIGTERM
+v3-init-plain | docker stop printed: v3-init-plain | elapsed_s=0.085 | ExitCode=143 | exited oom=false
+  container logs:
+    listening
+v4-plain-t10 | docker stop printed: v4-plain-t10 | elapsed_s=10.172 | ExitCode=137 | exited oom=false
+  container logs:
+    listening
+=== run 3 ===
+v1-plain | docker stop printed: v1-plain | elapsed_s=3.111 | ExitCode=137 | exited oom=false
+  container logs:
+    listening
+v2-sigterm | docker stop printed: v2-sigterm | elapsed_s=0.096 | ExitCode=0 | exited oom=false
+  container logs:
+    listening
+    got SIGTERM
+v3-init-plain | docker stop printed: v3-init-plain | elapsed_s=0.104 | ExitCode=143 | exited oom=false
+  container logs:
+    listening
+v4-plain-t10 | docker stop printed: v4-plain-t10 | elapsed_s=10.124 | ExitCode=137 | exited oom=false
+  container logs:
+    listening

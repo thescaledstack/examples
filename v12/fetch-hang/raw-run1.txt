@@ -1,0 +1,26 @@
+server: listening 54268
+--- NO FIX (45s watchdog), both cases in parallel
+client[silent,nofix]: node v24.18.0 undici 7.28.0
+client[stall,nofix]: node v24.18.0 undici 7.28.0
+server: /silent request received
+server: /stall request received
+client[stall,nofix]: headers received after 20ms status=200
+client[silent,nofix]: t=30s still pending=true (elapsed 30004ms)
+client[stall,nofix]: t=30s still pending=true (elapsed 30003ms)
+client[silent,nofix]: t=45s still pending=true (elapsed 45003ms)
+client[silent,nofix]: watchdog: giving up, exit
+client[stall,nofix]: t=45s still pending=true (elapsed 45003ms)
+client[stall,nofix]: watchdog: giving up, exit
+server: /silent connection closed after 44991ms
+--- FIX: AbortSignal.timeout(2000)
+server: /stall connection closed after 44988ms
+client[silent,fix]: node v24.18.0 undici 7.28.0
+server: /silent request received
+server: /silent connection closed after 1988ms
+client[silent,fix]: ERROR name=TimeoutError message=The operation was aborted due to timeout code=23 ctor=DOMException elapsed=2004ms
+client[stall,fix]: node v24.18.0 undici 7.28.0
+server: /stall request received
+client[stall,fix]: headers received after 18ms status=200
+server: /stall connection closed after 1990ms
+client[stall,fix]: ERROR name=TimeoutError message=The operation was aborted due to timeout code=23 ctor=DOMException elapsed=2006ms
+exit=0

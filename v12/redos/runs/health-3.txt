@@ -1,0 +1,5 @@
+node v24.18.0 input = "a" x 36 + "!"
+idle /health: 3.905 ms
+mode=vuln: /health took 2645.588 ms while /check was in flight (/check total 2945.311 ms)
+mode=safe: /health took 0.945 ms while /check was in flight (/check total 1.911 ms)
+mode=limit: /health took 0.966 ms while /check was in flight (/check total 0.691 ms)

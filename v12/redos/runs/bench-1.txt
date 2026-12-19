@@ -1,0 +1,32 @@
+node v24.18.0
+vuln pattern: /^([a-zA-Z0-9]+)*@example\.com$/
+safe pattern: /^[a-zA-Z0-9]+@example\.com$/
+input: "a" x n + "!"   (non-matching)
+
+== A. vulnerable pattern ==
+n=20 vuln: 0.063 ms match=false
+n=22 vuln: 0.440 ms match=false ratio_vs_prev=6.98
+n=24 vuln: 0.745 ms match=false ratio_vs_prev=1.69
+n=26 vuln: 2.427 ms match=false ratio_vs_prev=3.26
+n=28 vuln: 8.769 ms match=false ratio_vs_prev=3.61
+n=30 vuln: 35.010 ms match=false ratio_vs_prev=3.99
+n=32 vuln: 155.075 ms match=false ratio_vs_prev=4.43
+n=34 vuln: 624.795 ms match=false ratio_vs_prev=4.03
+n=36 vuln: 2122.293 ms match=false ratio_vs_prev=3.40
+n=38 vuln: 8668.487 ms match=false ratio_vs_prev=4.08
+n=40 vuln: KILLED after 20000 ms (exceeded 20 s), stopping
+
+== B. fix (a): safe pattern, same inputs + longer ==
+n=20 safe: 0.018 ms match=false
+n=22 safe: 0.024 ms match=false
+n=24 safe: 0.017 ms match=false
+n=26 safe: 0.021 ms match=false
+n=28 safe: 0.018 ms match=false
+n=30 safe: 0.016 ms match=false
+n=100000 safe: 0.135 ms match=false
+
+== C. fix (b): length check before the vulnerable regex ==
+n=30 limit=20: rejected in 0.009 ms
+n=100000 limit=20: rejected in 0.000 ms
+n=100000 limit=254: rejected in 0.001 ms
+n=34 limit=254 (length 35 passes check): 527.929 ms
